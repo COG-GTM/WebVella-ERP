@@ -68,7 +68,9 @@ or change `Settings:ConnectionString` to match your own server.
 sudo -u postgres psql -c "CREATE ROLE dev LOGIN SUPERUSER PASSWORD 'dev';"
 sudo -u postgres createdb -O dev erp
 ```
-The user needs rights to create extensions (`uuid-ossp`), so a superuser is simplest for a local database.
+The user must be a superuser: on first start the ERP creates the `uuid-ossp` extension and casts between built-in types
+(`text`/`varchar` to `uuid`), which only a superuser can do. Do this only on a local development server. On a shared server,
+pick your own password and put it in `Settings:ConnectionString`.
 
 3. Clone the sources and add a `WebVella.ERP` link. The solution and several project files refer to the core library folder as
 `WebVella.ERP`, but the folder is `WebVella.Erp`.

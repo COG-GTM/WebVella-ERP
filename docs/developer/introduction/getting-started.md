@@ -9,7 +9,7 @@
 2. The WebVella ERP project is a set of .NET applications and libraries. Every project in `WebVella.ERP3.sln` targets `net10.0`,
 so install the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
-3. To build and run from an IDE, use Visual Studio 2022 or newer (or JetBrains Rider) with .NET 10 support.
+3. To build and run from an IDE, use Visual Studio 2026 or newer (or JetBrains Rider) with .NET 10 support.
 You can also use the `dotnet` CLI only.
 
 4. WebVella ERP uses a PostgreSQL database (we use PostgreSQL 16). Download it from https://www.postgresql.org/download/ .

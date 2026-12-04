@@ -86,6 +86,8 @@ sudo -u postgres createdb -O dev erp
 The user must be a superuser: on first start the ERP creates the `uuid-ossp` extension and casts between built-in types
 (`text`/`varchar` to `uuid`), which only a superuser can do. A superuser can read and change every database on the server,
 so do this only on a local development server.
+The connection string then holds that superuser's password in plain text. Don't commit your edited `Config.json`, and on a
+machine other people can sign in to, make the checkout readable only by you (`chmod 700` on the `WebVella-ERP` folder).
 
 4. Build the solution.
 ```

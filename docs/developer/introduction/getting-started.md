@@ -91,6 +91,8 @@ The user must be a superuser: on first start the ERP creates the `uuid-ossp` ext
 (`text`/`varchar` to `uuid`), which only a superuser can do. A superuser can read and change every database on the server,
 so do this only on a local development server.
 The connection string then holds that superuser's password in plain text, so don't commit your edited `Config.json`.
+In the same file, replace `Settings:Jwt:Key` with your own random value of at least 32 characters, for example the output of
+`openssl rand -hex 32`. The committed key is public, and anyone who knows it can sign API tokens this site accepts.
 
 4. Build the solution.
 ```

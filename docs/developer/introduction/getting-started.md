@@ -14,7 +14,7 @@ You can also use the `dotnet` CLI only.
 
 4. WebVella ERP uses a PostgreSQL database (we use PostgreSQL 16). Download it from https://www.postgresql.org/download/ .
 If you don't have any management tool for PostgreSQL install also pgAdmin. You can download it from https://www.pgadmin.org/download/ .
-The PostGIS extension is optional: the ERP tries to enable it and continues without it.
+The PostGIS extension is optional: the ERP tries to enable it and starts without it, but you can only create geography fields when it is installed.
 
 ## Start with seed project
 

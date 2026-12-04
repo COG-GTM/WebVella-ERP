@@ -43,10 +43,12 @@ You may also want to change other configuration values (like timezone), but is n
 4. Run the application. The project is configured to open browser open on login screen when started. 
 All erp functionality requires authentication. Use the default account email "**erp@webvella.com**" and password "**erp**"
 to authenticate. 
-If you start the site with `dotnet run` instead of the IDE, run it from the `WebVella.Erp.Site` folder (the site reads its
-configuration from the current folder) and set the environment to Development first (PowerShell:
-`$env:ASPNETCORE_ENVIRONMENT="Development"`). Otherwise it runs in Production and the SDK plugin scripts under `/_content/`
-are not served. Development shows detailed error pages, so use it only on your own machine.
+Set the environment to Development before you start the site. Otherwise it runs in Production and the SDK plugin scripts
+under `/_content/` are not served. The repository has no launch profile that sets it: in Visual Studio or Rider, add the
+environment variable `ASPNETCORE_ENVIRONMENT` with the value `Development` to the WebVella.Erp.Site run configuration. If you
+use `dotnet run` instead, run it from the `WebVella.Erp.Site` folder (the site reads its configuration from the current folder)
+and set the variable first (PowerShell: `$env:ASPNETCORE_ENVIRONMENT="Development"`). Development shows detailed error pages,
+so use it only on your own machine.
 
 5. If you want to develop your own components or applications, be sure that the WebVella.Erp.Plugins.SDK is included in your solution.
 This application will help you greatly to create and manage ERP objects like Entities and Relations, although its not required because

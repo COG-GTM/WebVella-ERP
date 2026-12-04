@@ -58,9 +58,11 @@ These steps were checked on Ubuntu 24.04 with the .NET 10 SDK and PostgreSQL 16.
 which needs two extra steps that Windows doesn't.
 
 1. Clone the sources and add a `WebVella.ERP` link. The solution and several project files refer to the core library folder as
-`WebVella.ERP`, but the folder is `WebVella.Erp`.
+`WebVella.ERP`, but the folder is `WebVella.Erp`. The `chmod` makes the checkout readable only by you before step 3 puts a
+database password in it; this matters on a machine other people can sign in to.
 ```
 git clone https://github.com/COG-GTM/WebVella-ERP.git
+chmod 700 WebVella-ERP
 cd WebVella-ERP
 ln -s WebVella.Erp WebVella.ERP
 ```
@@ -86,8 +88,7 @@ sudo -u postgres createdb -O dev erp
 The user must be a superuser: on first start the ERP creates the `uuid-ossp` extension and casts between built-in types
 (`text`/`varchar` to `uuid`), which only a superuser can do. A superuser can read and change every database on the server,
 so do this only on a local development server.
-The connection string then holds that superuser's password in plain text. Don't commit your edited `Config.json`, and on a
-machine other people can sign in to, make the checkout readable only by you (`chmod 700` on the `WebVella-ERP` folder).
+The connection string then holds that superuser's password in plain text, so don't commit your edited `Config.json`.
 
 4. Build the solution.
 ```

@@ -6,10 +6,10 @@
 =========================================================================
 2. config.json
 
-add in settings section
+add in settings section. Use your own random key of at least 32 characters (HS256 needs 256 bits), e.g. from `openssl rand -hex 32`
 
 "Jwt": {
-	"Key": "ThisIsMySecretKey",
+	"Key": "<your random key, at least 32 characters>",
 	"Issuer": "webvella-erp",
 	"Audience": "webvella-erp"
 }

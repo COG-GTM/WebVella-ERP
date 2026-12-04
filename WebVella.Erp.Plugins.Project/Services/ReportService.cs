@@ -45,15 +45,22 @@ namespace WebVella.Erp.Plugins.Project.Services
 							  l_scope CONTAINS @scope";
 			var timelogRecords = new EqlCommand(eql, eqlParams).Execute();
 
-			HashSet<Guid> setOfTasksWithTimelog = new HashSet<Guid>();
+			Dictionary<Guid, List<EntityRecord>> timelogsByTask = new Dictionary<Guid, List<EntityRecord>>();
 			foreach(var timelog in timelogRecords )
 			{
 				List<Guid> ids = JsonConvert.DeserializeObject<List<Guid>>((string)timelog["l_related_records"]);
 				Guid taskId = ids[0];
 				timelog["task_id"] = taskId;
-				if (!setOfTasksWithTimelog.Contains(taskId))
-					setOfTasksWithTimelog.Add(taskId);
+				if (!timelogsByTask.TryGetValue(taskId, out var taskTimelogs))
+				{
+					taskTimelogs = new List<EntityRecord>();
+					timelogsByTask.Add(taskId, taskTimelogs);
+				}
+				taskTimelogs.Add(timelog);
 			}
+
+			if (timelogsByTask.Count == 0)
+				return new List<EntityRecord>();
 
 			//load all tasks 
 			eqlParams = new List<EqlParameter>();
@@ -65,7 +72,7 @@ namespace WebVella.Erp.Plugins.Project.Services
 			foreach (var task in tasks)
 			{
 				//skip task that has no timelog record
-				if (!setOfTasksWithTimelog.Contains((Guid)task["id"]))
+				if (!timelogsByTask.ContainsKey((Guid)task["id"]))
 					continue;
 
 				List<EntityRecord> taskProjects = (List<EntityRecord>)task["$project_nn_task"];
@@ -117,11 +124,8 @@ namespace WebVella.Erp.Plugins.Project.Services
 				//rec["task"] = task;
 				//rec["project"] = (EntityRecord)task["project"];
 				
-				foreach (var timelog in timelogRecords)
+				foreach (var timelog in timelogsByTask[(Guid)task["id"]])
 				{
-					if ((Guid)timelog["task_id"] != (Guid)task["id"])
-						continue;
-
 					if ((bool)timelog["is_billable"])
 						rec["billable_minutes"] = (decimal)rec["billable_minutes"] + (decimal)timelog["minutes"];
 					else

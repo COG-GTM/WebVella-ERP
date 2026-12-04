@@ -38,6 +38,8 @@ necessary structure and data.
 3. Open the solution file WebVella.ERP3.sln with Visual Studio and build the solution. 
 Set as startup  (if is not already set). Edit the Config.json file 
 in project WebVella.Erp.Site and set the correct sql connection string. 
+Also replace `Settings:Jwt:Key` with your own random value of at least 32 characters: the committed key is public, and anyone
+who knows it can sign API tokens the site accepts.
 You may also want to change other configuration values (like timezone), but is not required.
 
 4. Run the application. The project is configured to open browser open on login screen when started. 

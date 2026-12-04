@@ -88,10 +88,12 @@ dotnet build WebVella.ERP3.sln
 5. Add a lowercase `config.json` link and start the site. The site reads `config.json` from the folder it runs in, while the
 file in the repository is `Config.json`. Create the link after building and run with `--no-build`: building with both names
 present fails with `NETSDK1022: Duplicate 'Content' items`. Remove the link before you build again.
+Set `ASPNETCORE_ENVIRONMENT=Development`: without it the site starts in Production, where the plugin scripts under `/_content/`
+(used by the SDK sitemap editor, page builder and page model editor) are not served from the build output.
 ```
 cd WebVella.Erp.Site
 ln -s Config.json config.json
-dotnet run --no-build
+ASPNETCORE_ENVIRONMENT=Development dotnet run --no-build
 ```
 The first start creates the ERP tables and data, which takes a minute or two. When the log shows
 `Now listening on: http://localhost:5000`, open http://localhost:5000 and sign in with "**erp@webvella.com**" / "**erp**".

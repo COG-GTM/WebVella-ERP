@@ -53,32 +53,32 @@ ERP API can used directly to create and manage these objects.
 These steps were checked on Ubuntu 24.04 with the .NET 10 SDK and PostgreSQL 16. Linux file names are case-sensitive,
 which needs two extra steps that Windows doesn't.
 
-1. Install the time zone data. `Config.json` sets `TimeZoneName` to the Windows ID `FLE Standard Time`, which .NET maps to
-`Europe/Kiev`. On Ubuntu 24.04 that name is only in the `tzdata-legacy` package; without it the first start fails while
-creating the system entities (the log shows `System error 10060. Entity: user. Field: created_on`).
-```
-sudo apt-get install -y tzdata tzdata-legacy
-```
-You can instead set `TimeZoneName` in `Config.json` to a zone your system has, for example `UTC`.
-
-2. Create the database user and the empty database that the default connection string in
-`WebVella.Erp.Site/Config.json` expects (user `dev`, password `dev`, database `erp` on `localhost:5432`),
-or change `Settings:ConnectionString` to match your own server.
-```
-sudo -u postgres psql -c "CREATE ROLE dev LOGIN SUPERUSER PASSWORD 'dev';"
-sudo -u postgres createdb -O dev erp
-```
-The user must be a superuser: on first start the ERP creates the `uuid-ossp` extension and casts between built-in types
-(`text`/`varchar` to `uuid`), which only a superuser can do. Do this only on a local development server. On a shared server,
-pick your own password and put it in `Settings:ConnectionString`.
-
-3. Clone the sources and add a `WebVella.ERP` link. The solution and several project files refer to the core library folder as
+1. Clone the sources and add a `WebVella.ERP` link. The solution and several project files refer to the core library folder as
 `WebVella.ERP`, but the folder is `WebVella.Erp`.
 ```
 git clone https://github.com/COG-GTM/WebVella-ERP.git
 cd WebVella-ERP
 ln -s WebVella.Erp WebVella.ERP
 ```
+
+2. Install the time zone data. `WebVella.Erp.Site/Config.json` sets `TimeZoneName` to the Windows ID `FLE Standard Time`, which
+.NET maps to `Europe/Kiev`. On Ubuntu 24.04 that name is only in the `tzdata-legacy` package; without it the first start fails
+while creating the system entities (the log shows `System error 10060. Entity: user. Field: created_on`).
+```
+sudo apt-get install -y tzdata tzdata-legacy
+```
+You can instead set `TimeZoneName` in `WebVella.Erp.Site/Config.json` to a zone your system has, for example `UTC`.
+
+3. Create the database user and the empty database. The connection string in `WebVella.Erp.Site/Config.json`
+(`Settings:ConnectionString`) expects user `dev` and database `erp` on `localhost:5432`. Pick your own password instead of
+the example `dev`, and put the same value in the connection string's `Password=` part.
+```
+sudo -u postgres psql -c "CREATE ROLE dev LOGIN SUPERUSER PASSWORD '<your-password>';"
+sudo -u postgres createdb -O dev erp
+```
+The user must be a superuser: on first start the ERP creates the `uuid-ossp` extension and casts between built-in types
+(`text`/`varchar` to `uuid`), which only a superuser can do. A superuser can read and change every database on the server,
+so do this only on a local development server.
 
 4. Build the solution.
 ```

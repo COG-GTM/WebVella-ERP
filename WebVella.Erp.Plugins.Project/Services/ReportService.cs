@@ -59,9 +59,6 @@ namespace WebVella.Erp.Plugins.Project.Services
 				taskTimelogs.Add(timelog);
 			}
 
-			if (timelogsByTask.Count == 0)
-				return new List<EntityRecord>();
-
 			//load all tasks 
 			eqlParams = new List<EqlParameter>();
 			eql = @"SELECT id,subject, $project_nn_task.id, $project_nn_task.name,$project_nn_task.account_id, $task_type_1n_task.label FROM task";

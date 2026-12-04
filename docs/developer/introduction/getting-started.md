@@ -90,6 +90,8 @@ file in the repository is `Config.json`. Create the link after building and run 
 present fails with `NETSDK1022: Duplicate 'Content' items`. Remove the link before you build again.
 Set `ASPNETCORE_ENVIRONMENT=Development`: without it the site starts in Production, where the plugin scripts under `/_content/`
 (used by the SDK sitemap editor, page builder and page model editor) are not served from the build output.
+Development also shows detailed error pages with stack traces, so use it only on your own machine. By default the site listens
+only on `localhost`; don't expose a Development instance to other users or networks.
 ```
 cd WebVella.Erp.Site
 ln -s Config.json config.json

@@ -113,3 +113,4 @@ ASPNETCORE_ENVIRONMENT=Development dotnet run --no-build
 ```
 The first start creates the ERP tables and data, which takes a minute or two. When the log shows
 `Now listening on: http://localhost:5000`, open http://localhost:5000 and sign in with "**erp@webvella.com**" / "**erp**".
+This administrator account and its password are public, so change the password after you first sign in.

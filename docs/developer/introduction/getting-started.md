@@ -71,7 +71,8 @@ You can instead set `TimeZoneName` in `WebVella.Erp.Site/Config.json` to a zone 
 
 3. Create the database user and the empty database. The connection string in `WebVella.Erp.Site/Config.json`
 (`Settings:ConnectionString`) expects user `dev` and database `erp` on `localhost:5432`. Pick your own password instead of
-the example `dev`, and put the same value in the connection string's `Password=` part.
+the example `dev`, and put the same value in the connection string's `Password=` part. Use only letters and digits: a `;`
+ends the value in the connection string, and quotes would need escaping in the JSON file.
 `\password` asks for the password at a prompt, so it doesn't end up in your shell history.
 ```
 sudo -u postgres psql -c "CREATE ROLE dev LOGIN SUPERUSER;"

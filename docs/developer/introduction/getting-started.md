@@ -86,6 +86,8 @@ ends the value in the connection string, and quotes would need escaping in the J
 `\password` asks for the password at a prompt, so it doesn't end up in your shell history.
 These commands expect a server with no `dev` role and no `erp` database yet. If either already exists, a command fails: stop
 there and use a fresh server, or pick other names and change them in the connection string too.
+Local socket logins use peer authentication on Ubuntu, so a Linux account named `dev` could sign in as this role without the
+password. If someone else on the machine has a Linux account with that name, pick another role name.
 ```
 sudo -u postgres psql -c "CREATE ROLE dev LOGIN SUPERUSER;"
 sudo -u postgres psql -c "\password dev"

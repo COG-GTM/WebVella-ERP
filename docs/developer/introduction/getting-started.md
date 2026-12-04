@@ -3,20 +3,18 @@
 
 ## Setting up environment
  
-1. We use Windows 10 and Windows 2012 Server as development operating systems. Update your windows before continue installing required software. 
-*Other operating systems - when we get more experience we will extend this document.*
- 
-2. The WebVella ERP project is a set of .NET Core application and libraries. 
-If you want to run, develop and extend it, first you need .NET Core framework installed.
-At the moment of creating this document we use .NET Core version 2.1.
-Go to https://dotnet.microsoft.com/download download latest SDK and Runtime and install both.
+1. We use Windows as the main development operating system. Linux also works with the `dotnet` CLI; see
+[Build and run on Linux](#build-and-run-on-linux-command-line) below.
 
-3. You will also need the Microsoft Visual Studio to build and run the project. 
-We use Visual Studio Community 2017 version and it can be downloaded from https://visualstudio.microsoft.com/downloads/ . 
-Note its free for open-source contributors like ourself. Once its installed, check notifications panel for updates and install them.
+2. The WebVella ERP project is a set of .NET applications and libraries. Every project in `WebVella.ERP3.sln` targets `net10.0`,
+so install the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
-4. WebVella ERP use PotgreSQL database. You can go download the latest version from https://www.postgresql.org/download/ . 
-If you don't have any management tool for PostgreSQL install also pgAdmin. You can download it from https://www.pgadmin.org/download/ . 
+3. To build and run from an IDE, use Visual Studio 2022 or newer (or JetBrains Rider) with .NET 10 support.
+You can also use the `dotnet` CLI only.
+
+4. WebVella ERP uses a PostgreSQL database (we use PostgreSQL 16). Download it from https://www.postgresql.org/download/ .
+If you don't have any management tool for PostgreSQL install also pgAdmin. You can download it from https://www.pgadmin.org/download/ .
+The PostGIS extension is optional: the ERP tries to enable it and continues without it.
 
 ## Start with seed project
 
@@ -32,7 +30,7 @@ necessary structure and data.
 
 ## Get, build and run the sources
 
-1. Download or Clone the repository sources ($ git clone https://github.com/WebVella/WebVella-ERP.git) .
+1. Download or Clone the repository sources ($ git clone https://github.com/COG-GTM/WebVella-ERP.git) .
 
 2. Create an empty PostgreSQL database for the erp. When erp starts for first time, it will create 
 necessary structure and data.
@@ -50,3 +48,48 @@ to authenticate.
 This application will help you greatly to create and manage ERP objects like Entities and Relations, although its not required because
 ERP API can used directly to create and manage these objects.
 
+## Build and run on Linux (command line)
+
+These steps were checked on Ubuntu 24.04 with the .NET 10 SDK and PostgreSQL 16. Linux file names are case-sensitive,
+which needs two extra steps that Windows doesn't.
+
+1. Install the time zone data. `Config.json` sets `TimeZoneName` to the Windows ID `FLE Standard Time`, which .NET maps to
+`Europe/Kiev`. On Ubuntu 24.04 that name is only in the `tzdata-legacy` package; without it the first start fails while
+creating the system entities (the log shows `System error 10060. Entity: user. Field: created_on`).
+```
+sudo apt-get install -y tzdata tzdata-legacy
+```
+You can instead set `TimeZoneName` in `Config.json` to a zone your system has, for example `UTC`.
+
+2. Create the database user and the empty database that the default connection string in
+`WebVella.Erp.Site/Config.json` expects (user `dev`, password `dev`, database `erp` on `localhost:5432`),
+or change `Settings:ConnectionString` to match your own server.
+```
+sudo -u postgres psql -c "CREATE ROLE dev LOGIN SUPERUSER PASSWORD 'dev';"
+sudo -u postgres createdb -O dev erp
+```
+The user needs rights to create extensions (`uuid-ossp`), so a superuser is simplest for a local database.
+
+3. Clone the sources and add a `WebVella.ERP` link. The solution and several project files refer to the core library folder as
+`WebVella.ERP`, but the folder is `WebVella.Erp`.
+```
+git clone https://github.com/COG-GTM/WebVella-ERP.git
+cd WebVella-ERP
+ln -s WebVella.Erp WebVella.ERP
+```
+
+4. Build the solution.
+```
+dotnet build WebVella.ERP3.sln
+```
+
+5. Add a lowercase `config.json` link and start the site. The site reads `config.json` from the folder it runs in, while the
+file in the repository is `Config.json`. Create the link after building and run with `--no-build`: building with both names
+present fails with `NETSDK1022: Duplicate 'Content' items`. Remove the link before you build again.
+```
+cd WebVella.Erp.Site
+ln -s Config.json config.json
+dotnet run --no-build
+```
+The first start creates the ERP tables and data, which takes a minute or two. When the log shows
+`Now listening on: http://localhost:5000`, open http://localhost:5000 and sign in with "**erp@webvella.com**" / "**erp**".

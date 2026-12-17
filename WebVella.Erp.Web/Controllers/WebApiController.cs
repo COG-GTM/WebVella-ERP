@@ -4267,45 +4267,15 @@ namespace WebVella.Erp.Web.Controllers
 
 		#endregion
 
-		#region <=== JWT Token Auth ===>
+		#region <=== OIDC Auth ===>
 
-
+		//Public OIDC client settings for the WebAssembly client; the client secret is never exposed
 		[AllowAnonymous]
-		[Route("api/v3/en_US/auth/jwt/token")]
-		[HttpPost]
-		public async Task<IActionResult> GetJwtToken([FromBody] JwtTokenLoginModel model)
+		[Route("api/v3/en_US/auth/oidc/config")]
+		[HttpGet]
+		public IActionResult GetOidcClientConfig()
 		{
-			ResponseModel response = new ResponseModel { Timestamp = DateTime.UtcNow, Success = true, Errors = new List<ErrorModel>() };
-			try
-			{
-				response.Object = await AuthService.GetTokenAsync(model.Email, model.Password);
-			}
-			catch (Exception e)
-			{
-				new LogService().Create(Diagnostics.LogType.Error, "GetJwtToken", e);
-				response.Success = false;
-				response.Message = e.Message + e.StackTrace;
-			}
-			return DoResponse(response);
-		}
-
-		[AllowAnonymous]
-		[Route("api/v3/en_US/auth/jwt/token/refresh")]
-		[HttpPost]
-		public async Task<IActionResult> GetNewJwtToken([FromBody] JwtTokenModel model)
-		{
-			ResponseModel response = new ResponseModel { Timestamp = DateTime.UtcNow, Success = true, Errors = new List<ErrorModel>() };
-			try
-			{
-				response.Object = await AuthService.GetNewTokenAsync(model.Token);
-			}
-			catch (Exception e)
-			{
-				new LogService().Create(Diagnostics.LogType.Error, "GetNewJwtToken", e);
-				response.Success = false;
-				response.Message = e.Message + e.StackTrace;
-			}
-			return DoResponse(response);
+			return Json(new { authority = Environment.GetEnvironmentVariable("OIDC_ISSUER"), clientId = Environment.GetEnvironmentVariable("OIDC_CLIENT_ID") });
 		}
 
 		#endregion

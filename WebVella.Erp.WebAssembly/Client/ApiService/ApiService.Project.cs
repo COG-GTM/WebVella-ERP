@@ -1,6 +1,4 @@
-﻿using Blazored.LocalStorage;
-
-namespace WebVella.Erp.WebAssembly.ApiService;
+﻿namespace WebVella.Erp.WebAssembly.ApiService;
 
 public partial interface IApiService
 {

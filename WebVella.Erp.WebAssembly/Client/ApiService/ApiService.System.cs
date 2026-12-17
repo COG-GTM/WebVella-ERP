@@ -1,4 +1,4 @@
-﻿using Blazored.LocalStorage;
+﻿using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 
 namespace WebVella.Erp.WebAssembly.ApiService;
 
@@ -12,17 +12,15 @@ public partial class ApiService : IApiService
 {
     public async ValueTask<HttpClient> GetAuthorizedHttpClientAsync()
     {
-        string token = await _tokenManagerService.GetTokenAsync();
-        if (String.IsNullOrWhiteSpace(token))
+        //Access token issued by the OIDC provider; the server validates it against the provider's JWKS
+        var tokenResult = await _accessTokenProvider.RequestAccessToken();
+        if (!tokenResult.TryGetToken(out var accessToken))
         {
-            //naavigate to root for login
-            _navManager.NavigateTo("/login");
+            _navManager.NavigateToLogin(tokenResult.InteractiveRequestUrl, tokenResult.InteractionOptions);
             return null;
-            //throw new ApiTokenException("Token not found");
         }
 
-        //Get them with the token
-        _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("bearer", token);
+        _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken.Value);
         return _httpClient;
     }
 

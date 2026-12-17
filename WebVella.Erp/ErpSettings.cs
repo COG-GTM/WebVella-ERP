@@ -46,9 +46,6 @@ namespace WebVella.Erp
 
 		public static bool IsInitialized { get; private set; }
 
-		public static string JwtKey { get; private set; }
-		public static string JwtIssuer { get; private set; }
-		public static string JwtAudience { get; private set; }
 
 		//API URLs
 		public static string ApiUrlTemplateFieldInlineEdit { get; private set; }
@@ -114,10 +111,6 @@ namespace WebVella.Erp
 
 
 			ApiUrlTemplateFieldInlineEdit = string.IsNullOrWhiteSpace(configuration[$"ApiUrlTemplates:FieldInlineEdit"]) ? "/api/v3/en_US/record/{entityName}/{recordId}" : configuration[$"ApiUrlTemplates:FieldInlineEdit"];
-
-			JwtKey = string.IsNullOrWhiteSpace(configuration["Settings:Jwt:Key"]) ? "ThisIsMySecretKey" : configuration["Settings:Jwt:Key"];
-			JwtIssuer = string.IsNullOrWhiteSpace(configuration["Settings:Jwt:Issuer"]) ? "webvella-erp" : configuration["Settings:Jwt:Issuer"];
-			JwtAudience = string.IsNullOrWhiteSpace(configuration["Settings:Jwt:Audience"]) ? "webvella-erp" : configuration["Settings:Jwt:Audience"];
 
 			IsInitialized = true;
 		}

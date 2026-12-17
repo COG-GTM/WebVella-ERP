@@ -20,12 +20,7 @@
 		"EmailTo": "",
 		"AppName": "WebVella Next",
 		"NavLogoUrl": "",
-		"SystemMasterBackgroundImageUrl": "",
-		"Jwt": {
-			"Key": "ThisIsMySecretKeyThisIsMySecretKeyThisIsMySecretKey",
-			"Issuer": "webvella-erp",
-			"Audience": "webvella-erp"
-		}
+		"SystemMasterBackgroundImageUrl": ""
 	},
 	"Development": {
 		"TestEntityName": "test",

@@ -10,12 +10,6 @@ namespace WebVella.Erp.Web.Middleware
 			return app;
 		}
 
-		public static IApplicationBuilder UseJwtMiddleware(this IApplicationBuilder app)
-		{
-			app.UseMiddleware<JwtMiddleware>();
-			return app;
-		}
-
 		public static IApplicationBuilder UseDebugLogMiddleware(this IApplicationBuilder app)
 		{
 			app.UseMiddleware<ErpDebugLogMiddleware>();

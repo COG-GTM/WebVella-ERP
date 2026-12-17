@@ -22,7 +22,7 @@ public partial class Index : ComponentBase
     }
     private async Task _login()
     {
-        _isAuthenticated = await _authService.LoginAsync(new LoginModel { Email = "erp@webvella.com", Password = "erp" });
+        _isAuthenticated = await _authService.LoginAsync();
     }
     private async Task _logout()
     {

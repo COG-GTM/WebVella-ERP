@@ -12,7 +12,7 @@ else{
     <div>
         @if (_hasProviderSession)
         {
-            <div>Your sign-in has no matching ERP account.</div>
+            <div>Your ERP account could not be loaded (no matching ERP user or the server is unavailable).</div>
             <button @onclick=_logout>Logout</button>
         }
         else

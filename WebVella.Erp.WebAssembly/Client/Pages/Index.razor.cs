@@ -10,6 +10,7 @@ public partial class Index : ComponentBase
     [Inject] private IApiService _apiService { get; set; }
 
     private bool _isAuthenticated = false;
+    private bool _hasProviderSession = false;
     private WvUser _user = null;
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -17,7 +18,8 @@ public partial class Index : ComponentBase
         {
             //Signed-out visitors stay on this page instead of being sent to sign-in;
             //a provider account with no enabled ERP user is treated as signed out
-            if (await _authService.HasTokenAsync())
+            _hasProviderSession = await _authService.HasTokenAsync();
+            if (_hasProviderSession)
             {
                 try { _user = await _apiService.GetCurrentUserAsync(); }
                 catch (Exception) { _user = null; }

@@ -28,7 +28,7 @@ necessary structure and data.
 
 3. Edit the Config.json file and set the correct sql connection string. 
 
-4. Run the project.
+4. Set the `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` environment variables (see below) and run the project.
 
 ## Get, build and run the sources
 
@@ -43,8 +43,10 @@ in project WebVella.Erp.Site and set the correct sql connection string.
 You may also want to change other configuration values (like timezone), but is not required.
 
 4. Run the application. The project is configured to open browser open on login screen when started. 
-All erp functionality requires authentication. Use the default account email "**erp@webvella.com**" and password "**erp**"
-to authenticate. 
+All erp functionality requires authentication through your OpenID Connect provider. Before starting the site, set the environment variables
+`OIDC_ISSUER` (the provider's issuer URL), `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` for an application registered with the provider
+(redirect URI `https://<host>/signin-oidc`, post-logout redirect URI `https://<host>/signout-callback-oidc`); the site will not start without them.
+Sign in with a provider account whose email matches an enabled ERP user, such as the default account "**erp@webvella.com**". 
 
 5. If you want to develop your own components or applications, be sure that the WebVella.Erp.Plugins.SDK is included in your solution.
 This application will help you greatly to create and manage ERP objects like Entities and Relations, although its not required because

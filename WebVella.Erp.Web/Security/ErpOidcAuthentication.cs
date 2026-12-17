@@ -60,16 +60,20 @@ namespace WebVella.Erp.Web.Security
 				options.Scope.Add("email");
 				options.Events = new OpenIdConnectEvents
 				{
-					OnTokenValidated = context =>
+					//Runs after the ID token and UserInfo claims are both validated and merged
+					OnTicketReceived = context =>
 					{
 						context.Principal = MapToErpPrincipal(context.Principal, ErpAuthenticationDefaults.SessionScheme);
 						if (context.Principal == null)
-							context.Fail("No enabled ERP user matches the identity provider account.");
+						{
+							context.Response.Redirect(SsoFailedUrl(context.ReturnUri));
+							context.HandleResponse();
+						}
 						return System.Threading.Tasks.Task.CompletedTask;
 					},
 					OnRemoteFailure = context =>
 					{
-						context.Response.Redirect("/login?error=sso_failed");
+						context.Response.Redirect(SsoFailedUrl(context.Properties?.RedirectUri));
 						context.HandleResponse();
 						return System.Threading.Tasks.Task.CompletedTask;
 					}
@@ -88,6 +92,13 @@ namespace WebVella.Erp.Web.Security
 				{
 					OnTokenValidated = context =>
 					{
+						//ID tokens carry the nonce of the browser sign-in; only access tokens are API credentials
+						if (context.Principal.HasClaim(c => c.Type == "nonce"))
+						{
+							context.Fail("ID tokens are not accepted as API credentials.");
+							return System.Threading.Tasks.Task.CompletedTask;
+						}
+
 						context.Principal = MapToErpPrincipal(context.Principal, JwtBearerDefaults.AuthenticationScheme);
 						if (context.Principal == null)
 							context.Fail("No enabled ERP user matches the access token subject.");
@@ -138,6 +149,13 @@ namespace WebVella.Erp.Web.Security
 
 				return new ClaimsPrincipal(new ClaimsIdentity(claims, authenticationType));
 			}
+		}
+
+		private static string SsoFailedUrl(string returnUrl)
+		{
+			if (string.IsNullOrWhiteSpace(returnUrl) || !returnUrl.StartsWith("/") || returnUrl.StartsWith("//") || returnUrl.StartsWith("/\\"))
+				return "/login?error=sso_failed";
+			return "/login?error=sso_failed&returnUrl=" + Uri.EscapeDataString(returnUrl);
 		}
 
 		private static string RequiredEnv(string name)

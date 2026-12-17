@@ -509,10 +509,10 @@ namespace WebVella.Erp.Database
 			else if (field is EmailField)
 				return value as string;
 			else if (field is FileField)
-				//The file path is returned as stored, not converted to a url path
+				//The file path value is returned unchanged, not converted to a url path
 				return value as string;
 			else if (field is ImageField)
-				//The image path is returned as stored, not converted to a url path
+				//The image path value is returned unchanged, not converted to a url path
 				return value as string;
 			else if (field is HtmlField)
 				return value as string;

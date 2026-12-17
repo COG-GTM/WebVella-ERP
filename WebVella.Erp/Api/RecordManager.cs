@@ -1974,10 +1974,10 @@ namespace WebVella.Erp.Api
 				else if (field is EmailField)
 					return pair.Value as string;
 				else if (field is FileField)
-					//The file path is returned as stored, not converted to a url path
+					//The file path value is returned unchanged, not converted to a url path
 					return pair.Value as string;
 				else if (field is ImageField)
-					//The image path is returned as stored, not converted to a url path
+					//The image path value is returned unchanged, not converted to a url path
 					return pair.Value as string;
 				else if (field is HtmlField)
 					return pair.Value as string;

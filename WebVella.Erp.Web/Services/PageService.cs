@@ -697,8 +697,6 @@ namespace WebVella.Erp.Web.Services
 			if (node != null)
 				throw new Exception("Node with same ID already exists.");
 
-			//Only the node id uniqueness is validated
-
 			//Problem with serialization of <script> tags
 			if(componentName == "PcHtmlBlock"){
 				var blockOptions = JsonConvert.DeserializeObject<PcHtmlBlockOptions>(options);
@@ -738,8 +736,6 @@ namespace WebVella.Erp.Web.Services
 			DataRow node = nodeRep.GetById(id, transaction);
 			if (node == null)
 				throw new Exception("Node you try to update does not exist.");
-
-			//Only the node existence is validated
 
 			//Problem with serialization of <script> tags
 			if(componentName == "PcHtmlBlock"){

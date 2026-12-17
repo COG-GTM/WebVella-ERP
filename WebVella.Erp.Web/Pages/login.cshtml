@@ -20,15 +20,7 @@
 		}
 		<form method="post" name="form">
 			@Html.AntiForgeryToken()
-			<div class="form-group">
-				<label for="loginEmail">Email</label>
-				<input type="email" class="form-control form-control-sm" id="loginEmail" placeholder="" name="Username" value="">
-			</div>
-			<div class="form-group">
-				<label for="loginPassword">Password</label>
-				<input type="password" class="form-control form-control-sm" id="loginPassword" placeholder="" name="Password" value="">
-			</div>
-			<button class="btn btn-primary btn-block mt-4 btn-sm" type="submit">Login</button>
+			<button class="btn btn-primary btn-block mt-4 btn-sm" type="submit">Sign in with SSO</button>
 		</form>
 	</div>
 </div>

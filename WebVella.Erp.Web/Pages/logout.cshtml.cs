@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.AspNetCore.Mvc;
 using WebVella.Erp.Hooks;
 using WebVella.Erp.Web.Hooks;
 using WebVella.Erp.Web.Models;
@@ -30,7 +32,7 @@ namespace WebVella.Erp.Web.Pages
 				if (result != null) return result;
 			}
 
-			return new LocalRedirectResult("/");
+			return SignOut(new AuthenticationProperties { RedirectUri = "/" }, OpenIdConnectDefaults.AuthenticationScheme);
 		}
 
 		public IActionResult OnPost([FromServices]AuthService authService)
@@ -53,7 +55,7 @@ namespace WebVella.Erp.Web.Pages
 				if (result != null) return result;
 			}
 
-			return new LocalRedirectResult("/");
+			return SignOut(new AuthenticationProperties { RedirectUri = "/" }, OpenIdConnectDefaults.AuthenticationScheme);
 		}
 	}
 }

@@ -349,7 +349,7 @@ namespace WebVella.Erp.Web.Models
 
 			foreach (var property in postObject.Properties)
 			{
-				//TODO relations validation
+				//Relation fields ($-prefixed) are not validated here
 				if (property.Key.StartsWith("$"))
 					continue;
 

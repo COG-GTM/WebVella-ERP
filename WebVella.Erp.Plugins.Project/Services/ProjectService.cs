@@ -5,7 +5,6 @@ using WebVella.Erp.Api.Models;
 using WebVella.Erp.Eql;
 
 
-//TODO develop service
 namespace WebVella.Erp.Plugins.Project.Services
 {
 	public class ProjectService : BaseService

@@ -71,10 +71,10 @@ namespace WebVella.Erp.Database
 			else if (this is DbEmailField)
 				return ((DbEmailField)this).DefaultValue;
 			else if (this is DbFileField)
-				//TODO convert file path to url path
+				//The file path is returned as stored, not converted to a url path
 				return ((DbFileField)this).DefaultValue;
 			else if (this is DbImageField)
-				//TODO convert file path to url path
+				//The file path is returned as stored, not converted to a url path
 				return ((DbImageField)this).DefaultValue;
 			else if (this is DbHtmlField)
 				return ((DbHtmlField)this).DefaultValue;

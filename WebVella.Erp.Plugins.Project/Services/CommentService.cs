@@ -8,7 +8,6 @@ using WebVella.Erp.Eql;
 using WebVella.Erp.Exceptions;
 
 
-//TODO develop service
 namespace WebVella.Erp.Plugins.Project.Services
 {
 	public class CommentService : BaseService
@@ -68,7 +67,7 @@ namespace WebVella.Erp.Plugins.Project.Services
 			commentIdListForDeletion.Add(recordId);
 
 			//Find and add all the child comments
-			//TODO currently only on level if comment nesting is implemented. If it is increased this method should be changed
+			//Only one level of comment nesting is supported. If it is increased this method should be changed
 			{
 				var eqlCommand = "SELECT id FROM comment WHERE parent_id = @commentId";
 				var eqlParams = new List<EqlParameter>() { new EqlParameter("commentId", recordId) };
@@ -86,7 +85,6 @@ namespace WebVella.Erp.Plugins.Project.Services
 			{
 
 				//Remove case relations
-				//TODO
 
 
 				var deleteResponse = new RecordManager().DeleteRecord("comment", commentId);

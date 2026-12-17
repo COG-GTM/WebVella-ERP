@@ -280,7 +280,7 @@ namespace WebVella.Erp.Web.Services
 					ex.AddError("node_id", "Specified node cannot be found.");
 				else
 				{
-					//TODO eventually validate type of node and page type matching
+					//Node type and page type matching is not validated
 					//var node = nodeRow.MapTo<SitemapNode>();
 
 				}
@@ -697,7 +697,7 @@ namespace WebVella.Erp.Web.Services
 			if (node != null)
 				throw new Exception("Node with same ID already exists.");
 
-			//TODO MORE VALIDATION
+			//Only the node id uniqueness is validated
 
 			//Problem with serialization of <script> tags
 			if(componentName == "PcHtmlBlock"){
@@ -739,7 +739,7 @@ namespace WebVella.Erp.Web.Services
 			if (node == null)
 				throw new Exception("Node you try to update does not exist.");
 
-			//TODO MORE VALIDATION
+			//Only the node existence is validated
 
 			//Problem with serialization of <script> tags
 			if(componentName == "PcHtmlBlock"){

@@ -323,10 +323,10 @@ namespace WebVella.Erp
             else if (this is EmailField)
                 return ((EmailField)this).DefaultValue;
             else if (this is FileField)
-                //TODO convert file path to url path
+                //The file path is returned as stored, not converted to a url path
                 return ((FileField)this).DefaultValue;
             else if (this is ImageField)
-                //TODO convert file path to url path
+                //The file path is returned as stored, not converted to a url path
                 return ((ImageField)this).DefaultValue;
 			else if (this is GeographyField)
 				return ((GeographyField)this).DefaultValue;

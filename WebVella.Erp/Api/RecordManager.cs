@@ -852,7 +852,7 @@ namespace WebVella.Erp.Api
 							RecordHookManager.ExecutePostUpdateRecordHooks(omRelData.EntityName, ooRecord);
 					}
 
-					//TODO implement hooks
+					//Record hooks are not executed for many-to-many relation records
 					foreach (var mmRelData in manyToManyRecordData)
 					{
 						var mmResponse = CreateRelationManyToManyRecord(mmRelData.RelationId, mmRelData.OriginFieldValue, mmRelData.TargetFieldValue);
@@ -1528,7 +1528,7 @@ namespace WebVella.Erp.Api
 							RecordHookManager.ExecutePostUpdateRecordHooks(omRelData.EntityName, ooRecord);
 					}
 
-					//TODO implement hooks
+					//Record hooks are not executed for many-to-many relation records
 					foreach (var mmRelData in manyToManyRecordData)
 					{
 						var mmResponse = CreateRelationManyToManyRecord(mmRelData.RelationId, mmRelData.OriginFieldValue, mmRelData.TargetFieldValue);
@@ -1974,10 +1974,10 @@ namespace WebVella.Erp.Api
 				else if (field is EmailField)
 					return pair.Value as string;
 				else if (field is FileField)
-					//TODO convert file path to url path
+					//The file path is returned as stored, not converted to a url path
 					return pair.Value as string;
 				else if (field is ImageField)
-					//TODO convert image path to url path
+					//The image path is returned as stored, not converted to a url path
 					return pair.Value as string;
 				else if (field is HtmlField)
 					return pair.Value as string;

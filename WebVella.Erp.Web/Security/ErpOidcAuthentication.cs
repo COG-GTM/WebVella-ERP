@@ -10,7 +10,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using WebVella.Erp.Api;
+using WebVella.Erp.Api.Models;
+using WebVella.Erp.Api.Models.AutoMapper;
 using WebVella.Erp.Database;
+using WebVella.Erp.Eql;
 
 namespace WebVella.Erp.Web.Security
 {
@@ -60,6 +63,24 @@ namespace WebVella.Erp.Web.Security
 				options.Scope.Add("email");
 				options.Events = new OpenIdConnectEvents
 				{
+					OnRedirectToIdentityProvider = context =>
+					{
+						if (context.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+						{
+							context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+							context.HandleResponse();
+						}
+						return System.Threading.Tasks.Task.CompletedTask;
+					},
+					OnRedirectToIdentityProviderForSignOut = context =>
+					{
+						if (string.IsNullOrEmpty(context.ProtocolMessage.IssuerAddress))
+						{
+							context.Response.Redirect(context.Properties?.RedirectUri ?? "/");
+							context.HandleResponse();
+						}
+						return System.Threading.Tasks.Task.CompletedTask;
+					},
 					//Runs after the ID token and UserInfo claims are both validated and merged
 					OnTicketReceived = context =>
 					{
@@ -132,7 +153,7 @@ namespace WebVella.Erp.Web.Security
 
 			using (DbContext.CreateContext(ErpSettings.ConnectionString))
 			{
-				var user = new SecurityManager().GetUser(email.Trim().ToLowerInvariant());
+				var user = FindUserByEmail(email.Trim());
 				if (user == null || !user.Enabled)
 					return null;
 
@@ -148,6 +169,19 @@ namespace WebVella.Erp.Web.Security
 					claims.Add(new Claim("oidc_sub", subject));
 
 				return new ClaimsPrincipal(new ClaimsIdentity(claims, authenticationType));
+			}
+		}
+
+		//Case-insensitive, like the email match of the former password login
+		private static ErpUser FindUserByEmail(string email)
+		{
+			using (SecurityContext.OpenSystemScope())
+			{
+				string pattern = "^" + System.Text.RegularExpressions.Regex.Replace(email, @"[.^$*+?()\[\]{}|\\]", @"\$&") + "$";
+				var result = new EqlCommand("SELECT *, $user_role.* FROM user WHERE email ~* @email",
+					new List<EqlParameter> { new EqlParameter("email", pattern) }).Execute();
+				var record = result.FirstOrDefault(rec => string.Equals((string)rec["email"], email, StringComparison.OrdinalIgnoreCase));
+				return record?.MapTo<ErpUser>();
 			}
 		}
 

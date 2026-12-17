@@ -4269,13 +4269,18 @@ namespace WebVella.Erp.Web.Controllers
 
 		#region <=== OIDC Auth ===>
 
-		//Public OIDC client settings for the WebAssembly client; the client secret is never exposed
+		//Settings for the WebAssembly client's public PKCE client (OIDC_WASM_CLIENT_ID). It must differ from the server's
+		//confidential OIDC_CLIENT_ID so its ID tokens (aud = OIDC_WASM_CLIENT_ID) fail the bearer audience check.
 		[AllowAnonymous]
 		[Route("api/v3/en_US/auth/oidc/config")]
 		[HttpGet]
 		public IActionResult GetOidcClientConfig()
 		{
-			return Json(new { authority = Environment.GetEnvironmentVariable("OIDC_ISSUER"), clientId = Environment.GetEnvironmentVariable("OIDC_CLIENT_ID") });
+			string wasmClientId = Environment.GetEnvironmentVariable("OIDC_WASM_CLIENT_ID");
+			if (string.IsNullOrWhiteSpace(wasmClientId) || wasmClientId == Environment.GetEnvironmentVariable("OIDC_CLIENT_ID"))
+				return StatusCode(503, "OIDC_WASM_CLIENT_ID must be set to a public client distinct from OIDC_CLIENT_ID.");
+
+			return Json(new { authority = Environment.GetEnvironmentVariable("OIDC_ISSUER"), clientId = wasmClientId });
 		}
 
 		#endregion

@@ -47,6 +47,9 @@ All erp functionality requires authentication through your OpenID Connect provid
 `OIDC_ISSUER` (the provider's issuer URL), `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` for an application registered with the provider
 (redirect URI `https://<host>/signin-oidc`, post-logout redirect URI `https://<host>/signout-callback-oidc`); the site will not start without them.
 Sign in with a provider account whose email matches an enabled ERP user, such as the default account "**erp@webvella.com**". 
+The WebAssembly client (WebVella.Erp.WebAssembly) also needs `OIDC_WASM_CLIENT_ID` set on the site: a separate public client
+(authorization code + PKCE, no secret, redirect URI `https://<wasm-host>/authentication/login-callback`) whose access tokens carry
+`OIDC_CLIENT_ID` in their audience (e.g. via an audience mapper). Without it the WebAssembly client cannot start.
 
 5. If you want to develop your own components or applications, be sure that the WebVella.Erp.Plugins.SDK is included in your solution.
 This application will help you greatly to create and manage ERP objects like Entities and Relations, although its not required because

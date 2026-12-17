@@ -1,6 +1,6 @@
 ﻿function BaseFilterGenerateSelectors(filterId) {
 	//Method for generating selector strings of some of the presentation elements
-	var selectors = {};
+	const selectors = {};
 	selectors.filterWrapper = "#erp-filter-" + filterId;
 	selectors.filterRuleSelect = selectors.filterWrapper + " .erp-filter-rule";
 	selectors.filterDivider = selectors.filterWrapper + " .erp-filter-divider";
@@ -15,11 +15,11 @@
 }
 
 function BaseFilterShowSecondValue(filterId,fieldName) {
-	var selectors = BaseFilterGenerateSelectors(filterId);
+	const selectors = BaseFilterGenerateSelectors(filterId);
 	//Add SecondValue name
 	$(selectors.filterSecondValue).attr("name",fieldName);
 	//Show SecondValue control (fake if present)
-	var fakeEl = $(selectors.filterSecondFakeValue);
+	const fakeEl = $(selectors.filterSecondFakeValue);
 	if (fakeEl.length > 0) {
 		$(selectors.filterSecondFakeValue).removeClass("d-none");
 	}
@@ -33,11 +33,11 @@ function BaseFilterShowSecondValue(filterId,fieldName) {
 }
 
 function BaseFilterHideSecondValue(filterId,fieldName) {
-	var selectors = BaseFilterGenerateSelectors(filterId);
+	const selectors = BaseFilterGenerateSelectors(filterId);
 	//Remove SecondValue name
 	$(selectors.filterSecondValue).removeAttr("name");
 	//Hide SecondValue control (fake if present)
-	var fakeEl = $(selectors.filterSecondFakeValue);
+	const fakeEl = $(selectors.filterSecondFakeValue);
 	if (fakeEl.length > 0) {
 		$(selectors.filterSecondFakeValue).addClass("d-none");
 	}
@@ -51,7 +51,7 @@ function BaseFilterHideSecondValue(filterId,fieldName) {
 }
 
 function clearFilter(filterId) {
-	var selectors = BaseFilterGenerateSelectors(filterId);
+	const selectors = BaseFilterGenerateSelectors(filterId);
 	if ($(selectors.filterFirstFakeValue).length > 0) {
 		$(selectors.filterFirstFakeValue).val("");
 	}
@@ -66,11 +66,11 @@ function clearFilter(filterId) {
 
 
 function BaseFilterInit(filterId,fieldName) {
-	var selectors = BaseFilterGenerateSelectors(filterId);
+	const selectors = BaseFilterGenerateSelectors(filterId);
 	$(selectors.filterRuleSelect).change(function () {
 		$(this).find("option:selected").each(function () {
 			//Should Be only one
-			var optionValue = $(this).attr("value");
+			const optionValue = $(this).attr("value");
 			if (optionValue === "BETWEEN" || optionValue === "NOTBETWEEN") {
 				BaseFilterShowSecondValue(filterId,fieldName);
 			}
@@ -80,9 +80,9 @@ function BaseFilterInit(filterId,fieldName) {
 		});
 	});
 	$(selectors.clearFilterLink).on("click", function () {
-		var filterEl = $(this).closest(".erp-filter");
+		const filterEl = $(this).closest(".erp-filter");
 		if (filterEl.length > 0) {
-			var filterId = filterEl.attr("data-filter-id");
+			const filterId = filterEl.attr("data-filter-id");
 			if (filterId) {
 				clearFilter(filterId);
 			}
@@ -93,10 +93,10 @@ function BaseFilterInit(filterId,fieldName) {
 
 $(function () {
 	$(".clear-filter-all").on("click", function () {
-		var filters = $(this).closest(".drawer").find(".erp-filter");
+		const filters = $(this).closest(".drawer").find(".erp-filter");
 		if (filters.length > 0) {
 			$.each(filters,function (index,filterEl) {
-				var filterId = $(filterEl).attr("data-filter-id");
+				const filterId = $(filterEl).attr("data-filter-id");
 				if (filterId) {
 					clearFilter(filterId);
 				}

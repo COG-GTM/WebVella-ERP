@@ -1,6 +1,6 @@
 ﻿function DataSourceFormEditGenerateSelectors(fieldId) {
 	//Method for generating selector strings of some of the presentation elements
-	var selectors = {};
+	const selectors = {};
 	selectors.dataSourceInput = "#input-" + fieldId + "-datasource";
 	selectors.formControlInput = "#input-" + fieldId;
 	selectors.linkNewBtn = "#input-" + fieldId + "-create-ds-link";
@@ -34,9 +34,9 @@
 }
 
 function initEditor(fieldId) {
-	var selectors = DataSourceFormEditGenerateSelectors(fieldId);
+	const selectors = DataSourceFormEditGenerateSelectors(fieldId);
 	//Init Code editor
-	var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+	const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
 	editor.setTheme("ace/theme/cobalt");
 	editor.session.setMode("ace/mode/csharp");
 	editor.renderer.setOptions({
@@ -45,11 +45,11 @@ function initEditor(fieldId) {
 	});
 	editor.session.setValue($(selectors.codeValueInput).val());
 	editor.session.on('change', function () {
-		var value = editor.getValue();
+		const value = editor.getValue();
 		$(selectors.codeValueInput).val(value);
 	});
 	//Init Html Editor
-	var editorHtml = ace.edit(selectors.htmlValueEditor.replace("#", ""));
+	const editorHtml = ace.edit(selectors.htmlValueEditor.replace("#", ""));
 	editorHtml.setTheme("ace/theme/cobalt");
 	editorHtml.session.setMode("ace/mode/html");
 	editorHtml.renderer.setOptions({
@@ -58,14 +58,14 @@ function initEditor(fieldId) {
 	});
 	editorHtml.session.setValue($(selectors.htmlValueInput).val());
 	editorHtml.session.on('change', function () {
-		var value = editorHtml.getValue();
+		const value = editorHtml.getValue();
 		$(selectors.htmlValueInput).val(value);
 	});
 	//Init Snippet Editor
-	var editorSnippet = ace.edit(selectors.snippetValueEditor.replace("#", ""));
+	const editorSnippet = ace.edit(selectors.snippetValueEditor.replace("#", ""));
 	editorSnippet.setTheme("ace/theme/cobalt");
 	editorSnippet.setReadOnly(true);
-	var resourceName = $(selectors.snippetValueInput).val();
+	const resourceName = $(selectors.snippetValueInput).val();
 	if(resourceName && resourceName.endsWith(".cs")){
 		editorSnippet.session.setMode("ace/mode/csharp");
 	}
@@ -78,18 +78,18 @@ function initEditor(fieldId) {
 	});
 	editorSnippet.session.setValue($(selectors.snippetValueInput).val());
 	editorSnippet.session.on('change', function () {
-		var value = editorSnippet.getValue();
+		const value = editorSnippet.getValue();
 		$(selectors.snippetValueInput).val(value);
 	});
 }
 
 function destroyEditor(fieldId) {
-	var selectors = DataSourceFormEditGenerateSelectors(fieldId);
+	const selectors = DataSourceFormEditGenerateSelectors(fieldId);
 	//Destroy code editor
-	var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+	const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
 	editor.destroy();
 	//Destroy html editor
-	var editorHtml = ace.edit(selectors.htmlValueEditor.replace("#", ""));
+	const editorHtml = ace.edit(selectors.htmlValueEditor.replace("#", ""));
 	editorHtml.destroy();
 }
 
@@ -105,9 +105,9 @@ function GetSnippetTaTemplate(item){
 }
 
 function GetSnippetTaSelected(item,fieldId){
-	var selectors = DataSourceFormEditGenerateSelectors(fieldId);
+	const selectors = DataSourceFormEditGenerateSelectors(fieldId);
 	$.get("/api/v3/en_US/snippet?name=" + item, function (data) {
-		var editorSnippet = ace.edit(selectors.snippetValueEditor.replace("#", ""));
+		const editorSnippet = ace.edit(selectors.snippetValueEditor.replace("#", ""));
 		$(selectors.snippetValueInput).val(data.object);
 		if(item.endsWith(".cs")){
 			editorSnippet.session.setMode("ace/mode/csharp");
@@ -121,9 +121,9 @@ function GetSnippetTaSelected(item,fieldId){
 }
 
 function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
-	var selectors = DataSourceFormEditGenerateSelectors(fieldId);
+	const selectors = DataSourceFormEditGenerateSelectors(fieldId);
 
-	var intTypeVal = $(selectors.modalTypeRadio + ":checked").val();
+	const intTypeVal = $(selectors.modalTypeRadio + ":checked").val();
 	if (intTypeVal === "1" || intTypeVal === 1) {
 		$(selectors.testBtn).removeClass("d-none");
 		//initEditor(fieldId);
@@ -135,12 +135,12 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 	}
 
 
-	var typeaheadEl = $(selectors.dataSourceFormGroup + " input.form-control");
+	const typeaheadEl = $(selectors.dataSourceFormGroup + " input.form-control");
 	if (typeaheadEl) {
 		typeaheadEl.typeahead({ source: propertyNameLibrary, items: 'all', fitToElement: true });
 	}
 
-	var snippetTaOptions = {
+	const snippetTaOptions = {
 		minLength:1,
 		source:GetSnippetTaResults,
 		selectOnBlur:false,
@@ -150,7 +150,7 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 		afterSelect:function(item){GetSnippetTaSelected(item,fieldId);}
 	};
 
-	var typeaheadSnippetEl = $(selectors.snippetFormGroup + " input.form-control");
+	const typeaheadSnippetEl = $(selectors.snippetFormGroup + " input.form-control");
 
 	if (typeaheadSnippetEl) {
 		typeaheadSnippetEl.typeahead(snippetTaOptions);
@@ -159,13 +159,13 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 
 	$(selectors.submitBtn).click(function () {
 		//If code is selected submit first to check it, if not, submit;
-		var typeVal = $(selectors.modalTypeRadio + ":checked").val();
+		const typeVal = $(selectors.modalTypeRadio + ":checked").val();
 		if (typeVal === 0 || typeVal === "0" || typeVal === 2 || typeVal === "2" || typeVal === 3 || typeVal === "3") {
 			submitOption(fieldId);
 		}
 		else {
-			var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
-			var submitObject = {};
+			const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+			const submitObject = {};
 			submitObject.csCode = editor.getValue();
 			$.ajax({
 				headers: {
@@ -184,7 +184,7 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 					}
 				},
 				error: function (jqXHR, textStatus, errorThrown) {
-					var response = {};
+					let response = {};
 					response.message = "";
 					if (jqXHR && jqXHR.responseJSON) {
 						response = jqXHR.responseJSON;
@@ -235,7 +235,7 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 	});
 
 	$(selectors.modalTypeRadio).change(function () {
-		var typeVal = $(selectors.modalTypeRadio + ":checked").val();
+		const typeVal = $(selectors.modalTypeRadio + ":checked").val();
 		if (typeVal === 0 || typeVal === "0") {
 			$(selectors.codeFormGroup).addClass("d-none");
 			$(selectors.htmlFormGroup).addClass("d-none");
@@ -275,8 +275,8 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 	});
 
 	$(selectors.testBtn).click(function () {
-		var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
-		var submitObject = {};
+		const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+		const submitObject = {};
 		submitObject.csCode = editor.getValue();
 		$.ajax({
 			headers: {
@@ -295,7 +295,7 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 				}
 			},
 			error: function (jqXHR, textStatus, errorThrown) {
-				var response = {};
+				let response = {};
 				response.message = "";
 				if (jqXHR && jqXHR.responseJSON) {
 					response = jqXHR.responseJSON;
@@ -306,7 +306,7 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 	});
 
 	//#region << Templates >>
-	var DataSourceFormSimpleCode = "using System;\n";
+	let DataSourceFormSimpleCode = "using System;\n";
 	DataSourceFormSimpleCode += "using System.Collections.Generic;\n";
 	DataSourceFormSimpleCode += "using WebVella.Erp.Web.Models;\n";
 	DataSourceFormSimpleCode += "using WebVella.Erp.Api.Models;\n";
@@ -326,7 +326,7 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 	DataSourceFormSimpleCode += "}\n";
 
 
-	var DataSourceFormGetDatasourceCode = "using System;\n";
+	let DataSourceFormGetDatasourceCode = "using System;\n";
 	DataSourceFormGetDatasourceCode += "using System.Collections.Generic;\n";
 	DataSourceFormGetDatasourceCode += "using WebVella.Erp.Web.Models;\n";
 	DataSourceFormGetDatasourceCode += "using WebVella.Erp.Api.Models;\n";
@@ -359,7 +359,7 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 	DataSourceFormGetDatasourceCode += "\t}\n";
 	DataSourceFormGetDatasourceCode += "}\n";
 
-	var DataSourceFormGetDatasourceEntityRecordToSelectOptionsCode = "using System;\n";
+	let DataSourceFormGetDatasourceEntityRecordToSelectOptionsCode = "using System;\n";
 	DataSourceFormGetDatasourceEntityRecordToSelectOptionsCode += "using System.Collections.Generic;\n";
 	DataSourceFormGetDatasourceEntityRecordToSelectOptionsCode += "using WebVella.Erp.Web.Models;\n";
 	DataSourceFormGetDatasourceEntityRecordToSelectOptionsCode += "using WebVella.Erp.Api.Models;\n";
@@ -401,35 +401,35 @@ function DataSourceFormEditInit(fieldId, propertyNameLibrary) {
 	//#endregion
 
 	$(selectors.pasteSimpleCodeLink).click(function () {
-		var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+		const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
 		editor.session.setValue(DataSourceFormSimpleCode);
 	});
 
 	$(selectors.pasteDataSourceCodeLink).click(function () {
-		var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+		const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
 		editor.session.setValue(DataSourceFormGetDatasourceCode);
 	});
 
 	$(selectors.pasteDataSourceTransformationCodeLink).click(function () {
-		var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+		const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
 		editor.session.setValue(DataSourceFormGetDatasourceEntityRecordToSelectOptionsCode);
 	});
 }
 
 function submitOption(fieldId) {
 
-	var selectors = DataSourceFormEditGenerateSelectors(fieldId);
-	var optionObj = { "type": 0, "string": "", "default": "" };
+	const selectors = DataSourceFormEditGenerateSelectors(fieldId);
+	const optionObj = { "type": 0, "string": "", "default": "" };
 
 	//Type
-	var typeVal = $(selectors.modalTypeRadio + ":checked").val();
+	const typeVal = $(selectors.modalTypeRadio + ":checked").val();
 	optionObj.type = typeVal;
 	//Default Value
-	var defaultVal = $(selectors.defaultFormGroup).find("input.form-control").val();
+	const defaultVal = $(selectors.defaultFormGroup).find("input.form-control").val();
 	optionObj.default = defaultVal;
 	//Value
 	if (typeVal === 0 || typeVal === "0") {
-		var inputVal = $(selectors.dataSourceFormGroup).find("input.form-control").val();
+		const inputVal = $(selectors.dataSourceFormGroup).find("input.form-control").val();
 		optionObj.string = inputVal;
 		$(selectors.dataSourceInput).removeClass("code").removeClass("html").addClass("datasource").removeClass("snippet");
 		$(selectors.dataSourceInput).find(".select2-selection__choice").attr("title", inputVal);
@@ -437,7 +437,7 @@ function submitOption(fieldId) {
 		$(selectors.dataSourceInput).find(".select2-selection__choice").find(".fa").removeClass("fa-code").addClass("fa-link").removeClass("fa-cog");
 	}
 	else if (typeVal === 1 || typeVal === "1") {
-		var editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
+		const editor = ace.edit(selectors.codeValueEditor.replace("#", ""));
 		optionObj.string = editor.getValue();
 		//optionObj.string = $(selectors.codeValueInput).val();
 		$(selectors.dataSourceInput).removeClass("datasource").removeClass("html").addClass("code").removeClass("snippet");
@@ -451,7 +451,7 @@ function submitOption(fieldId) {
 		$(selectors.dataSourceInput).find(".select2-selection__choice").find(".fa").removeClass("fa-link").removeClass("fa-code").addClass("fa-cog");
 	}
 	else {
-		var editorHtml = ace.edit(selectors.htmlValueEditor.replace("#", ""));
+		const editorHtml = ace.edit(selectors.htmlValueEditor.replace("#", ""));
 		optionObj.string = editorHtml.getValue();
 		//optionObj.string = $(selectors.codeValueInput).val();
 		$(selectors.dataSourceInput).removeClass("datasource").removeClass("code").addClass("html").removeClass("snippet");

@@ -1,10 +1,10 @@
 ﻿//ErpEvent.DISPATCH('WebVella.Erp.Web.Components.PcForm',{htmlId:null,action:'submit',payload:null})
 
 function WebVellaErpWebComponentsPcPageHeader_Init(elementId) {
-    var elementHtmlId = '#wv-' + elementId;
-    var fakeElementId = "wv-fake-" + elementId;
-    var elementPosition = $(elementHtmlId).offset();
-    var elementHeight = $(elementHtmlId).outerHeight();
+    const elementHtmlId = '#wv-' + elementId;
+    const fakeElementId = "wv-fake-" + elementId;
+    const elementPosition = $(elementHtmlId).offset();
+    const elementHeight = $(elementHtmlId).outerHeight();
 
     //$("#body-inner-wrapper-2").scroll(function () {
     //    if ($("#body-inner-wrapper-2").scrollTop() > elementPosition.top) {

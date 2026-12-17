@@ -1,5 +1,5 @@
 ﻿"use strict";
-var ApiBaseUrl = "/api/v3/en_US";
+const ApiBaseUrl = "/api/v3/en_US";
 
 /*******************************************************************************
 FIELDS GENRAL METHODS
@@ -18,7 +18,7 @@ function ProcessConfig(config) {
 }
 
 function ProcessNewValue(response, fieldName) {
-	var newValue = null;
+	let newValue = null;
 	if (response.object.data && Array.isArray(response.object.data)) {
 		newValue = response.object.data[0][fieldName];
 	}

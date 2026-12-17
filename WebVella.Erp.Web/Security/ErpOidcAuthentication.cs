@@ -180,7 +180,8 @@ namespace WebVella.Erp.Web.Security
 				string pattern = "^" + System.Text.RegularExpressions.Regex.Replace(email, @"[.^$*+?()\[\]{}|\\]", @"\$&") + "$";
 				var result = new EqlCommand("SELECT *, $user_role.* FROM user WHERE email ~* @email",
 					new List<EqlParameter> { new EqlParameter("email", pattern) }).Execute();
-				var record = result.FirstOrDefault(rec => string.Equals((string)rec["email"], email, StringComparison.OrdinalIgnoreCase));
+				var matches = result.Where(rec => string.Equals((string)rec["email"], email, StringComparison.OrdinalIgnoreCase)).ToList();
+				var record = matches.Count == 1 ? matches[0] : matches.FirstOrDefault(rec => (string)rec["email"] == email);
 				return record?.MapTo<ErpUser>();
 			}
 		}

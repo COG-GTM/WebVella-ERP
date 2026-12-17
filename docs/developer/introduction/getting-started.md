@@ -50,7 +50,7 @@ Sign in with a provider account whose email matches an enabled ERP user, such as
 The WebAssembly client (WebVella.Erp.WebAssembly) talks to the Project site (WebVella.Erp.Site.Project), which also needs `OIDC_WASM_CLIENT_ID`:
 a separate public client (authorization code + PKCE, no secret, redirect URI `https://<wasm-host>/authentication/login-callback`,
 post-logout redirect URI `https://<wasm-host>/authentication/logout-callback`) whose access tokens carry `OIDC_CLIENT_ID` in their
-audience and the user's `email` claim (e.g. via mappers), with the WASM origin allowed as a web origin (CORS) for the token exchange.
+audience and the user's `email` claim (`email_verified`, if present, must be `true`) (e.g. via mappers), with the WASM origin allowed as a web origin (CORS) for the token exchange.
 Without it the WebAssembly client cannot start.
 
 5. If you want to develop your own components or applications, be sure that the WebVella.Erp.Plugins.SDK is included in your solution.

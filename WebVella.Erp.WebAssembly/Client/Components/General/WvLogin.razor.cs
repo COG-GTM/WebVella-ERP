@@ -18,9 +18,7 @@ public partial class WvLogin : WvBaseComponent
         {
             if (await ApiService.HasTokenAsync())
             {
-                var returnUrl = NavigatorExt.GetStringFromQuery(Navigator, WasmConstants.ReturnUrlQuery, null);
-                if (returnUrl is not null) Navigator.NavigateTo(returnUrl);
-                else Navigator.NavigateTo("/");
+                Navigator.NavigateTo(AuthenticationService.ToLocalUrl(Navigator, _returnUrl));
             }
 
             await InvokeAsync(StateHasChanged);

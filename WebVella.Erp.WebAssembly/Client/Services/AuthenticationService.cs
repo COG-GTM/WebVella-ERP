@@ -35,9 +35,19 @@ public class AuthenticationService : IAuthenticationService
 		_navManager.NavigateToLogin("authentication/login", new InteractiveRequestOptions
 		{
 			Interaction = InteractionType.SignIn,
-			ReturnUrl = string.IsNullOrWhiteSpace(returnUrl) ? _navManager.BaseUri : _navManager.ToAbsoluteUri(returnUrl).ToString()
+			ReturnUrl = ToLocalUrl(_navManager, returnUrl)
 		});
 		return ValueTask.FromResult(true);
+	}
+
+	//Only same-origin http(s) URLs under the app base are allowed as post-login destinations
+	public static string ToLocalUrl(NavigationManager navManager, string url)
+	{
+		if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(navManager.ToAbsoluteUri(navManager.BaseUri), url, out var uri))
+			return navManager.BaseUri;
+		if ((uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) || !uri.ToString().StartsWith(navManager.BaseUri, StringComparison.OrdinalIgnoreCase))
+			return navManager.BaseUri;
+		return uri.ToString();
 	}
 
 	public ValueTask<bool> LogoutAsync()

@@ -15,8 +15,14 @@ public partial class Index : ComponentBase
     {
         if (firstRender)
         {
-            _isAuthenticated = await _authService.HasTokenAsync();
-            _user = await _apiService.GetCurrentUserAsync();
+            //Signed-out visitors stay on this page instead of being sent to sign-in;
+            //a provider account with no enabled ERP user is treated as signed out
+            if (await _authService.HasTokenAsync())
+            {
+                try { _user = await _apiService.GetCurrentUserAsync(); }
+                catch (HttpRequestException) { _user = null; }
+            }
+            _isAuthenticated = _user is not null;
             await InvokeAsync(StateHasChanged);
         }
     }

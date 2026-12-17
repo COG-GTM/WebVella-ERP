@@ -20,7 +20,7 @@ public partial class Index : ComponentBase
             if (await _authService.HasTokenAsync())
             {
                 try { _user = await _apiService.GetCurrentUserAsync(); }
-                catch (HttpRequestException) { _user = null; }
+                catch (Exception) { _user = null; }
             }
             _isAuthenticated = _user is not null;
             await InvokeAsync(StateHasChanged);

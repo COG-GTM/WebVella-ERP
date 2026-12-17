@@ -509,10 +509,10 @@ namespace WebVella.Erp.Database
 			else if (field is EmailField)
 				return value as string;
 			else if (field is FileField)
-				//TODO convert file path to url path
+				//The file path value is returned unchanged, not converted to a url path
 				return value as string;
 			else if (field is ImageField)
-				//TODO convert image path to url path
+				//The image path value is returned unchanged, not converted to a url path
 				return value as string;
 			else if (field is HtmlField)
 				return value as string;
@@ -1514,12 +1514,10 @@ namespace WebVella.Erp.Database
 					}
 				case QueryType.RELATED:
                     {
-                        //TODO
                         throw new NotImplementedException();
                     }
                 case QueryType.NOTRELATED:
                     {
-                        //TODO
                         throw new NotImplementedException();
                     }
                 case QueryType.AND:

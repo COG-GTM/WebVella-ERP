@@ -7,7 +7,6 @@ using WebVella.Erp.Api.Models;
 using WebVella.Erp.Exceptions;
 
 
-//TODO develop service
 namespace WebVella.Erp.Plugins.Project.Services
 {
 	public class FeedItemService : BaseService

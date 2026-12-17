@@ -1,12 +1,10 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using WebVella.Erp.Web.Security;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.Net.Http.Headers;
 using Newtonsoft.Json;
 using System;
@@ -77,44 +75,7 @@ namespace WebVella.Erp.Site.Project
 				Converters = new List<JsonConverter> { new ErpDateTimeJsonConverter() }
 			};
 
-			services.AddAuthentication(options =>
-			{
-				options.DefaultScheme = "JWT_OR_COOKIE";
-				options.DefaultChallengeScheme = "JWT_OR_COOKIE";
-			})
-			.AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
-            {
-				options.Cookie.HttpOnly = true;
-				options.Cookie.Name = "erp_auth_project";
-				options.LoginPath = new PathString("/login");
-				options.LogoutPath = new PathString("/logout");
-				options.AccessDeniedPath = new PathString("/error?access_denied");
-				options.ReturnUrlParameter = "returnUrl";
-			})
-			 .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
-			 {
-				 options.TokenValidationParameters = new TokenValidationParameters
-				 {
-					 ValidateIssuer = true,
-					 ValidateAudience = true,
-					 ValidateLifetime = true,
-					 ValidateIssuerSigningKey = true,
-					 ValidIssuer = Configuration["Settings:Jwt:Issuer"],
-					 ValidAudience = Configuration["Settings:Jwt:Audience"],
-					 IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Configuration["Settings:Jwt:Key"]))
-				 };
-			 })
-			  .AddPolicyScheme("JWT_OR_COOKIE", "JWT_OR_COOKIE", options =>
-			  {
-				  options.ForwardDefaultSelector = context => 
-				  {
-					  string authorization = context.Request.Headers[HeaderNames.Authorization];
-					  if (!string.IsNullOrEmpty(authorization) && authorization.StartsWith("Bearer "))
-						  return JwtBearerDefaults.AuthenticationScheme;
-
-					  return CookieAuthenticationDefaults.AuthenticationScheme;
-				  };
-			  });
+			services.AddErpOidcAuthentication("erp_auth_project");
 
 			services.AddErp();
 		}

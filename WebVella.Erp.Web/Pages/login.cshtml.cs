@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
-using WebVella.Erp.Api.Models;
 using WebVella.Erp.Hooks;
 using WebVella.Erp.Web.Hooks;
 using WebVella.Erp.Web.Models;
@@ -12,16 +13,10 @@ namespace WebVella.Erp.Web.Pages
 	[AllowAnonymous]
 	public class LoginModel : BaseErpPageModel
 	{
-		[BindProperty]
-		public string Username { get; set; }
-
-		[BindProperty]
-		public string Password { get; set; }
-
-		[BindProperty(Name = "returnUrl")]
+		[BindProperty(Name = "returnUrl", SupportsGet = true)]
 		public new string ReturnUrl { get; set; }
 
-		[BindProperty]
+		[BindProperty(SupportsGet = true)]
 		public string Error { get; set; }
 
 		public string BrandLogo { get; set; }
@@ -49,6 +44,10 @@ namespace WebVella.Erp.Web.Pages
 					return new LocalRedirectResult("/");
 			}
 
+			if (string.IsNullOrWhiteSpace(Error))
+				return Challenge(new AuthenticationProperties { RedirectUri = !string.IsNullOrWhiteSpace(ReturnUrl) && Url.IsLocalUrl(ReturnUrl) ? ReturnUrl : "/" }, OpenIdConnectDefaults.AuthenticationScheme);
+
+			Error = "Single sign-on failed. Contact your administrator if this persists.";
 			var appContext = ErpAppContext.Current;
 			var currentApp = ErpRequestContext.App;
 			var theme = appContext.Theme;
@@ -93,26 +92,7 @@ namespace WebVella.Erp.Web.Pages
 				return Page();
 			}
 
-			ErpUser user = authService.Authenticate(Username, Password);
-
-			foreach (ILoginPageHook inst in hookInstances)
-			{
-				var result = inst.OnPostAfterLogin(user, this);
-				if (result != null) return result;
-			}
-
-			if (user == null)
-			{
-				Error = "Invalid username or password";
-				BeforeRender();
-				return Page();
-			}
-
-			if (!string.IsNullOrWhiteSpace(ReturnUrl))
-				return new LocalRedirectResult(ReturnUrl);
-			else
-				return new LocalRedirectResult("/");
-
+			return Challenge(new AuthenticationProperties { RedirectUri = !string.IsNullOrWhiteSpace(ReturnUrl) && Url.IsLocalUrl(ReturnUrl) ? ReturnUrl : "/" }, OpenIdConnectDefaults.AuthenticationScheme);
 		}
 
 

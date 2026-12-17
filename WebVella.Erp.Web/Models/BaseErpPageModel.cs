@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
+﻿using WebVella.Erp.Web.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -14,7 +14,7 @@ using WebVella.Erp.Web.Utils;
 
 namespace WebVella.Erp.Web.Models
 {
-	[Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+	[Authorize(AuthenticationSchemes = ErpAuthenticationDefaults.AuthenticationScheme)]
 	public class BaseErpPageModel : PageModel
 	{
 		private ErpUser currentUser = null;

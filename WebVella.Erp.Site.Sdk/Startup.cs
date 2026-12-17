@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
+﻿using WebVella.Erp.Web.Security;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -61,16 +61,7 @@ namespace WebVella.Erp.Site.Sdk
 				Converters = new List<JsonConverter> { new ErpDateTimeJsonConverter() }
 			};
 
-			services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-					.AddCookie(options =>
-					{
-						options.Cookie.HttpOnly = true;
-						options.Cookie.Name = "erp_auth_sdk";
-						options.LoginPath = new PathString("/login");
-						options.LogoutPath = new PathString("/logout");
-						options.AccessDeniedPath = new PathString("/error?access_denied");
-						options.ReturnUrlParameter = "returnUrl";
-					});
+			services.AddErpOidcAuthentication("erp_auth_sdk");
 
 			services.AddErp();
 		}

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication.Cookies;
+﻿using WebVella.Erp.Web.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -13,7 +13,7 @@ using WebVella.Erp.Web.Utils;
 
 namespace WebVella.Erp.Plugins.SDK.Controllers
 {
-	[Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+	[Authorize(AuthenticationSchemes = ErpAuthenticationDefaults.AuthenticationScheme)]
 	public class AdminController : Controller
 	{
 		private const char RELATION_SEPARATOR = '.';

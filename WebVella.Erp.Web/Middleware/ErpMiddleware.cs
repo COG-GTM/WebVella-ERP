@@ -5,7 +5,7 @@ using WebVella.Erp.Api;
 using System;
 using WebVella.Erp.Api.Models;
 using WebVella.Erp.Web.Services;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using WebVella.Erp.Web.Security;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http.Features;
 
@@ -38,7 +38,7 @@ namespace WebVella.Erp.Web.Middleware
 			{
 				if (context.User.Identity.IsAuthenticated)
 				{
-					await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+					await context.SignOutAsync(ErpAuthenticationDefaults.SessionScheme);
 				}
 			}
 

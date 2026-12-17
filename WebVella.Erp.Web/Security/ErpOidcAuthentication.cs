@@ -132,7 +132,7 @@ namespace WebVella.Erp.Web.Security
 				options.ForwardDefaultSelector = context =>
 				{
 					string authorization = context.Request.Headers[HeaderNames.Authorization];
-					if (!string.IsNullOrEmpty(authorization) && authorization.StartsWith("Bearer "))
+					if (!string.IsNullOrEmpty(authorization) && authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
 						return JwtBearerDefaults.AuthenticationScheme;
 
 					return ErpAuthenticationDefaults.SessionScheme;

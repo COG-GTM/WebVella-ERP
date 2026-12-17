@@ -143,8 +143,7 @@ namespace WebVella.Erp.Site
 			app
 			.UseErpPlugin<SdkPlugin>()
             .UseErp()
-            .UseErpMiddleware()
-            .UseJwtMiddleware();
+            .UseErpMiddleware();
 
 			
 			app.UseEndpoints(endpoints =>

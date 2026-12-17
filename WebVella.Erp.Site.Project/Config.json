@@ -15,12 +15,7 @@
 		"EmailSMTPUsername": "",
 		"EmailSMTPPassword": "",
 		"EmailFrom": "",
-		"EmailTo": "",
-		"Jwt": {
-			"Key": "ThisIsMySecretKeyThisIsMySecretKeyThisIsMySecretKey",
-			"Issuer": "webvella-erp",
-			"Audience": "webvella-erp"
-		}
+		"EmailTo": ""
 	},
 	"Development": {
 		"TestEntityName": "test",

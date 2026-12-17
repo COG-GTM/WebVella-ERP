@@ -1,4 +1,3 @@
-using Blazored.LocalStorage;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using WebVella.Erp.WebAssembly;
@@ -17,12 +16,22 @@ var apiUrl = config["serverUrl"] + "api/";
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
 
+//OIDC issuer and client id come from the server's OIDC_ISSUER / OIDC_CLIENT_ID environment variables
+using (var configClient = new HttpClient { BaseAddress = new Uri(apiUrl) })
+{
+	var oidcConfig = await configClient.GetFromJsonAsync<OidcClientConfig>("v3/en_US/auth/oidc/config");
+	builder.Services.AddOidcAuthentication(options =>
+	{
+		options.ProviderOptions.Authority = oidcConfig.Authority;
+		options.ProviderOptions.ClientId = oidcConfig.ClientId;
+		options.ProviderOptions.ResponseType = "code";
+		options.ProviderOptions.DefaultScopes.Add("email");
+	});
+}
+
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(apiUrl) });
-builder.Services.AddScoped<AuthenticationStateProvider, CustomAuthenticationProvider>();
-builder.Services.AddAuthorizationCore();
-builder.Services.AddBlazoredLocalStorage();
+builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddSingleton<IConfigurationService, ConfigurationService>();
-builder.Services.AddScoped<ITokenManagerService, TokenManagerService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IApiService, ApiService>();
 

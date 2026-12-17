@@ -129,8 +129,7 @@ namespace WebVella.Erp.Site.Project
 			.UseErpPlugin<SdkPlugin>()
 			.UseErpPlugin<ProjectPlugin>()
 			.UseErp()
-			.UseErpMiddleware()
-			.UseJwtMiddleware();
+			.UseErpMiddleware();
 
 		
 

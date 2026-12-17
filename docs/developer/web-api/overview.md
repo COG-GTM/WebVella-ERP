@@ -28,4 +28,4 @@ https://<YOUR_DOMAIN>/api/v3/en_US/meta/relation
 
 ## Authorization
 
-In order to provide the same level of security that we provide on our web software, many API requests are requiring authorization. This is done by a authorization cookie.
+In order to provide the same level of security that we provide on our web software, many API requests are requiring authorization. This is done by a authorization cookie, or by an OIDC access token from the configured identity provider (`OIDC_ISSUER`) sent as `Authorization: Bearer <token>`. The token must carry `OIDC_CLIENT_ID` in its audience and the user's `email` claim; if `email_verified` is present it must be `true`. The former `/api/v3/en_US/auth/jwt/token` and `/auth/jwt/token/refresh` endpoints were removed; get tokens from the identity provider instead.

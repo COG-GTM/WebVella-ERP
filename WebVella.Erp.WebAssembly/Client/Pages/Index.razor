@@ -10,6 +10,14 @@
 else{
     <h1>Hello, Not Authenticated!</h1>
     <div>
-        <button @onclick=_login>Login</button>
+        @if (_hasProviderSession)
+        {
+            <div>Your ERP account could not be loaded (no matching ERP user or the server is unavailable).</div>
+            <button @onclick=_logout>Logout</button>
+        }
+        else
+        {
+            <button @onclick=_login>Login</button>
+        }
     </div>
 }

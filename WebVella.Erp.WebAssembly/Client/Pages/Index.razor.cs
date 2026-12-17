@@ -30,7 +30,7 @@ public partial class Index : ComponentBase
     }
     private async Task _login()
     {
-        _isAuthenticated = await _authService.LoginAsync();
+        await _authService.LoginAsync();
     }
     private async Task _logout()
     {

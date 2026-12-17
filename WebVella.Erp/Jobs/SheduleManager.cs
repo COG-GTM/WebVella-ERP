@@ -232,7 +232,7 @@ namespace WebVella.Erp.Jobs
 
 
 #if !DEBUG
-			try { await Task.Delay(120000, stoppingToken); } catch (TaskCanceledException) { };
+			try { await Task.Delay(120000, stoppingToken); } catch (TaskCanceledException) { /* shutdown requested; the while loop exits on the cancelled token */ };
 #endif
 
 			while (!stoppingToken.IsCancellationRequested)
@@ -369,7 +369,7 @@ namespace WebVella.Erp.Jobs
 				}
 				finally
 				{
-					try { await Task.Delay(10000, stoppingToken); } catch (TaskCanceledException) { };
+					try { await Task.Delay(10000, stoppingToken); } catch (TaskCanceledException) { /* shutdown requested; the while loop exits on the cancelled token */ };
 				}
 			}
 		}
